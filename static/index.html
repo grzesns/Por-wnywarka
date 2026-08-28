@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porównywarka Amazon vs Allegro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header__inner">
+        <div class="logo">
+          <span class="logo__icon">⚖️</span>
+          <div>
+            <h1 class="logo__title">Porównywarka</h1>
+            <p class="logo__subtitle">Znajdź oferty tańsze na Amazonie niż na Allegro</p>
+          </div>
+        </div>
+        <div class="status" id="statusBadge">
+          <span class="status__dot"></span>
+          <span id="statusText">Łączenie...</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-card">
+        <form id="searchForm" class="search-form">
+          <div class="search-form__input-wrap">
+            <label for="query" class="sr-only">Szukaj produktu</label>
+            <input
+              type="text"
+              id="query"
+              name="query"
+              placeholder="np. iPhone 15, Samsung Galaxy S24, słuchawki Sony..."
+              autocomplete="off"
+              required
+              minlength="2"
+              maxlength="100"
+            >
+            <button type="submit" id="searchBtn" class="btn btn--primary">
+              <span class="btn__text">Szukaj okazji</span>
+              <span class="btn__loader" hidden></span>
+            </button>
+          </div>
+
+          <div class="filters">
+            <div class="filter">
+              <label for="minSavings">Min. oszczędność</label>
+              <div class="filter__control">
+                <input type="range" id="minSavings" min="5" max="50" value="15" step="5">
+                <output id="minSavingsValue">15%</output>
+              </div>
+            </div>
+            <div class="filter">
+              <label for="matchThreshold">Dopasowanie tytułów</label>
+              <div class="filter__control">
+                <input type="range" id="matchThreshold" min="40" max="90" value="55" step="5">
+                <output id="matchThresholdValue">55</output>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div id="warnings" class="warnings" hidden></div>
+
+      <section id="stats" class="stats" hidden>
+        <div class="stat">
+          <span class="stat__value" id="statAmazon">0</span>
+          <span class="stat__label">ofert Amazon</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="statAllegro">0</span>
+          <span class="stat__label">ofert Allegro</span>
+        </div>
+        <div class="stat stat--highlight">
+          <span class="stat__value" id="statDeals">0</span>
+          <span class="stat__label">okazji znalezionych</span>
+        </div>
+      </section>
+
+      <section id="results" class="results"></section>
+
+      <section id="emptyState" class="empty-state">
+        <div class="empty-state__icon">🔍</div>
+        <h2>Wpisz nazwę produktu</h2>
+        <p>Porównamy ceny na Amazon.pl i Allegro.pl, aby znaleźć oferty znacznie tańsze na Amazonie.</p>
+        <ul class="tips">
+          <li>Używaj konkretnych nazw modeli (np. „AirPods Pro 2”)</li>
+          <li>Domyślnie pokazujemy oferty min. 15% tańsze na Amazonie</li>
+          <li>Ceny mogą się różnić w zależności od sprzedawcy i dostawy</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Dane pobierane z Amazon.pl i Allegro.pl. Ceny orientacyjne — sprawdź przed zakupem.</p>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
